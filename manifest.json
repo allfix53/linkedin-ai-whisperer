@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "LinkedIn AI Whisperer",
+    "description": "Generate a personalized LinkedIn connection request using Gemini based on the current profile page.",
+    "version": "1.0.0",
+    "action": {
+      "default_popup": "popup.html",
+      "default_title": "LinkedIn AI Whisperer"
+    },
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage"
+    ],
+    "host_permissions": [
+      "https://www.linkedin.com/*",
+      "https://generativelanguage.googleapis.com/*"
+    ]
+  }

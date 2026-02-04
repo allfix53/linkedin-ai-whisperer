@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LinkedIn AI Whisperer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --linkedin-blue: #0a66c2;
+      --linkedin-blue-dark: #004182;
+      --bg-light: #f3f6f8;
+      --text-primary: #1d2226;
+      --text-muted: #5e6b75;
+      --border-radius: 10px;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      width: 360px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-light);
+      color: var(--text-primary);
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: var(--border-radius);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      padding: 16px 18px 18px;
+      border: 1px solid #e2e6ea;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .logo-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--linkedin-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--linkedin-blue);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    #generateBtn {
+      background: var(--linkedin-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(10, 102, 194, 0.3);
+    }
+
+    #generateBtn:hover {
+      background: var(--linkedin-blue-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(10, 102, 194, 0.35);
+    }
+
+    #generateBtn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(10, 102, 194, 0.25);
+    }
+
+    #copyBtn {
+      max-width: 80px;
+      background: #e9f3ff;
+      color: var(--linkedin-blue);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    #copyBtn:hover {
+      background: #d5e8ff;
+    }
+
+    #copyBtn:active {
+      background: #c0ddff;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      border-radius: 8px;
+      border: 1px solid #d0d7de;
+      padding: 10px 12px;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.4;
+      box-sizing: border-box;
+      outline: none;
+      background: #fbfdff;
+    }
+
+    textarea:focus {
+      border-color: var(--linkedin-blue);
+      box-shadow: 0 0 0 1px rgba(10, 102, 194, 0.2);
+      background: #ffffff;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .small-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 6px 0 4px;
+    }
+
+    .error {
+      color: #b3261e;
+    }
+
+    .success {
+      color: #0a7c42;
+    }
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #d0d7de;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .text-input:focus {
+      border-color: var(--linkedin-blue);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="logo-circle">in</div>
+      <div class="title-group">
+        <h1 class="title">LinkedIn AI Whisperer</h1>
+        <p class="subtitle">Personalized connection requests in a click</p>
+      </div>
+    </div>
+
+    <div id="setupSection" style="display: none;">
+      <p class="subtitle" style="margin-bottom: 12px;">Enter your Gemini API Key to get started.</p>
+      <input type="password" id="apiKeyInput" class="text-input" placeholder="Paste API Key here" />
+      <button id="saveKeyBtn" style="background: var(--linkedin-blue); color: white; margin-top: 10px; width: 100%;">Save API Key</button>
+      <div class="hint">
+        Key is stored safely in your browser.
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: var(--linkedin-blue);">Get a key here</a>.
+      </div>
+    </div>
+
+    <div id="mainSection">
+      <div class="status" id="statusText">
+        <div class="status-dot"></div>
+        Ready on a LinkedIn profile page.
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" type="button">
+          <span>Generate</span>
+        </button>
+        <button id="copyBtn" type="button">Copy</button>
+      </div>
+
+      <div class="small-label">Suggestion</div>
+      <textarea id="resultArea" placeholder="Your personalized invitation will appear here..." readonly></textarea>
+
+      <div class="hint">
+        Use on a LinkedIn profile page. The extension analyzes visible profile details
+        and writes a 2-sentence, skill-focused invitation.
+      </div>
+          <div style="text-align: center; margin-top: 10px;">
+           <button id="changeKeyBtn" style="background: none; border: none; color: var(--text-muted); font-size: 10px; text-decoration: underline; cursor: pointer; padding: 0;">Change API Key</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js" defer></script>
+</body>
+</html>
